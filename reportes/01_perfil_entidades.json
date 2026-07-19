@@ -1,0 +1,439 @@
+{
+    "fecha_analisis": "2026-07-19 00:00:14",
+    "version": "2.0",
+    "entidades": {
+        "clientes_productos": {
+            "archivo": "clientes_productos.csv",
+            "ruta": "datos/entrada/clientes_productos.csv",
+            "extension": ".csv",
+            "filas": 700,
+            "cantidad_columnas": 30,
+            "posibles_llaves": [
+                {
+                    "columna": "company_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "company_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "merchant_ref",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "contract_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_holder_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "bank_account_number",
+                    "dtype": "int64"
+                }
+            ],
+            "todas_columnas": [
+                {
+                    "columna": "company_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "company_doc_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "company_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "branch_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "merchant_ref",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "branch_name",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "product_category",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "product_name",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "concept_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "service_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "contract_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "product_enrollment_date",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_holder_doc_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_holder_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "bank_holder_name",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_name",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_account_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "bank_account_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "bank_account_validated",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "trx_min_limit",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "trx_max_limit",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "fixed_fee_value",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "commission_percent",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "min_commission_value",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "max_commission_value",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "redemp_mix_limit",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "redemp_max_limit",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "redemp_days_limit",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "has_credit_button",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "last_update",
+                    "dtype": "str"
+                }
+            ]
+        },
+        "tickets_usuarios": {
+            "archivo": "tickets_usuarios.json",
+            "ruta": "datos/entrada/tickets_usuarios.json",
+            "extension": ".json",
+            "filas": 600,
+            "cantidad_columnas": 27,
+            "posibles_llaves": [
+                {
+                    "columna": "ticket_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "created_timestamp",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "updated_timestamp",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "incident_value",
+                    "dtype": "float64"
+                }
+            ],
+            "todas_columnas": [
+                {
+                    "columna": "ticket_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "created_date",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "created_timestamp",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "updated_date",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "updated_timestamp",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "closed_date",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "closed_timestamp",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "ticket_status",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "agent_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "ticket_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "form_label",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "form_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "form_details",
+                    "dtype": "object"
+                },
+                {
+                    "columna": "team_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "issue_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "client_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "incident_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "incident_value",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "satisfaction_score",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "tags",
+                    "dtype": "object"
+                },
+                {
+                    "columna": "contact_channel",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "callcenter_ref",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "merged_flag",
+                    "dtype": "bool"
+                },
+                {
+                    "columna": "managed_by",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "year",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "month",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "day",
+                    "dtype": "int64"
+                }
+            ]
+        },
+        "transacciones": {
+            "archivo": "transacciones.txt",
+            "ruta": "datos/entrada/transacciones.txt",
+            "extension": ".txt",
+            "filas": 800,
+            "cantidad_columnas": 26,
+            "posibles_llaves": [
+                {
+                    "columna": "client_phone",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "transaction_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_value",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "transaction_fee",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "transaction_tax",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "tracking_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "reference_4",
+                    "dtype": "str"
+                }
+            ],
+            "todas_columnas": [
+                {
+                    "columna": "posting_day",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "posting_date",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_day",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "client_ref_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "product_number",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "client_doc_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "client_doc_number",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "client_phone",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "transaction_id",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "concept_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "service_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "service_description",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_type",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_value",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "transaction_fee",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "transaction_tax",
+                    "dtype": "float64"
+                },
+                {
+                    "columna": "counterpart_account",
+                    "dtype": "int64"
+                },
+                {
+                    "columna": "provider_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "merchant_ref",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "credit_note",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_info",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "transaction_origin_details",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "tracking_code",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "reference_4",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "network_point",
+                    "dtype": "str"
+                },
+                {
+                    "columna": "reversal_flag",
+                    "dtype": "int64"
+                }
+            ]
+        }
+    }
+}

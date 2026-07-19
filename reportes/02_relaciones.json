@@ -1,0 +1,44 @@
+{
+    "relaciones_encontradas": [
+        {
+            "tabla_padre": "clientes_productos",
+            "columna_padre": "company_doc_number",
+            "tabla_hija": "tickets_usuarios",
+            "columna_hija": "client_doc_number",
+            "dtype_padre": "int64",
+            "dtype_hija": "int64",
+            "resultado": "relacion_encontrada",
+            "tipo_relacion": "destino_subconjunto_de_origen"
+        },
+        {
+            "tabla_padre": "clientes_productos",
+            "columna_padre": "company_id",
+            "tabla_hija": "transacciones",
+            "columna_hija": "client_ref_id",
+            "dtype_padre": "str",
+            "dtype_hija": "str",
+            "resultado": "relacion_encontrada",
+            "tipo_relacion": "destino_subconjunto_de_origen"
+        },
+        {
+            "tabla_padre": "clientes_productos",
+            "columna_padre": "company_doc_number",
+            "tabla_hija": "transacciones",
+            "columna_hija": "client_doc_number",
+            "dtype_padre": "int64",
+            "dtype_hija": "int64",
+            "resultado": "relacion_encontrada",
+            "tipo_relacion": "destino_subconjunto_de_origen"
+        },
+        {
+            "tabla_padre": "clientes_productos",
+            "columna_padre": "merchant_ref",
+            "tabla_hija": "transacciones",
+            "columna_hija": "merchant_ref",
+            "dtype_padre": "str",
+            "dtype_hija": "str",
+            "resultado": "relacion_encontrada",
+            "tipo_relacion": "destino_subconjunto_de_origen"
+        }
+    ]
+}
