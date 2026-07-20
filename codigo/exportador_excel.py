@@ -6,8 +6,6 @@ def exportar_excel(perfil, columnas_modelo, ruta_salida):
     wb = Workbook()
 
     # Hoja Resumen
-    ws = wb.active
-    ws.title = "Resumen"
 
     hoja = wb.active
     hoja.title = "Resumen"
@@ -46,7 +44,7 @@ def exportar_excel(perfil, columnas_modelo, ruta_salida):
     hoja.append(["Identificadores", resumen_global["Identificador"]])
     hoja.append(["Estados", resumen_global["Estado"]])
     hoja.append(["Atributos", resumen_global["Atributo"]])
-    hoja.append(["Relaciones detectadas", len(columnas_modelo)])
+    hoja.append(["Columnas relacionas", len(columnas_modelo)])
 
     for nombre_entidad, entidad in perfil["entidades"].items():
 

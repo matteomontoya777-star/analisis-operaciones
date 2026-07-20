@@ -276,7 +276,58 @@ Posteriormente las tablas fueron incorporadas al modelo de Power BI.
 
 ---
 
-# 7. Decisiones de Modelado
+# 7. Definición de Indicadores de Negocio
+
+## Objetivo
+
+Antes de construir el dashboard se definió un catálogo de indicadores de negocio utilizando la información obtenida durante el perfil analítico del modelo.
+
+Esta etapa permitió identificar qué columnas podían utilizarse como métricas, cuáles servirían para segmentar la información y cuáles serían empleadas como filtros dentro del modelo de Power BI.
+
+---
+
+## Indicadores definidos
+
+| Indicador | Descripción | Tabla | Campo |
+|-----------|-------------|-------|-------|
+| Valor Total Transaccionado | Suma del valor de todas las transacciones | transacciones | transaction_value |
+| Número de Transacciones | Cantidad total de transacciones registradas | transacciones | transaction_id |
+| Comisión Total | Suma de las comisiones cobradas | transacciones | transaction_fee |
+| Impuestos Totales | Suma de los impuestos cobrados | transacciones | transaction_tax |
+| Ticket Promedio | Promedio del valor de las transacciones | transacciones | transaction_value |
+| Clientes Registrados | Número de clientes únicos | clientes_productos | company_id |
+| Productos Registrados | Número de productos asociados a clientes | clientes_productos | product_name |
+| Tickets Registrados | Cantidad de tickets generados | tickets_usuarios | ticket_id |
+| Índice Promedio de Satisfacción | Promedio del puntaje de satisfacción | tickets_usuarios | satisfaction_score |
+
+---
+
+## Dimensiones de análisis
+
+Las métricas podrán analizarse utilizando las siguientes dimensiones:
+
+- Cliente
+- Producto
+- Categoría de producto
+- Servicio
+- Tipo de transacción
+- Estado del ticket
+- Canal de contacto
+- Equipo de atención
+- Fecha
+- Año
+- Mes
+- Día
+
+Estas dimensiones permitirán construir visualizaciones dinámicas mediante filtros y segmentadores en Power BI.
+
+---
+
+## Resultado esperado
+
+El conjunto de indicadores definidos constituye la base para el desarrollo del dashboard y será implementado mediante medidas DAX durante la siguiente etapa del proyecto.
+
+# 8. Decisiones de Modelado
 
 Aunque el análisis automático identificó cuatro relaciones posibles entre las entidades, no todas fueron utilizadas como relaciones activas dentro del modelo de Power BI.
 
@@ -302,7 +353,7 @@ Esta decisión mantiene un modelo sencillo, evita rutas ambiguas de filtrado y c
 
 ---
 
-# 8. Estado Actual del Proyecto
+# 9. Estado Actual del Proyecto
 
 Actualmente se han completado las siguientes actividades.
 
@@ -323,7 +374,7 @@ Actualmente se han completado las siguientes actividades.
 
 ---
 
-# 9. Próximos Pasos
+# 10. Próximos Pasos
 
 Las siguientes actividades corresponden a la fase final del proyecto.
 

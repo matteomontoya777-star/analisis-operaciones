@@ -3,7 +3,7 @@ import json
 from clasificador import clasificar_columna
 from exportador_excel import exportar_excel
 
-REPORTES_DIR = Path("reportes")
+REPORTES_DIR = Path(__file__).resolve().parent.parent / "reportes"
 
 INPUT_FILE = REPORTES_DIR / "01_perfil_entidades.json"
 RELACIONES_FILE = REPORTES_DIR / "02_relaciones.json"
@@ -137,19 +137,6 @@ def generar_documento(perfil, columnas_modelo):
         lineas.append(f"- Atributos: {resumen['Atributo']}\n")
 
         lineas.append("")
-        lineas.append("### Distribución Analítica")
-        lineas.append("")
-        lineas.append(f"- Métricas: {resumen_global['Métrica']}")
-        lineas.append(f"- Dimensiones: {resumen_global['Dimensión']}")
-        lineas.append(f"- Campos temporales: {resumen_global['Tiempo']}")
-        lineas.append(f"- Identificadores: {resumen_global['Identificador']}")
-        lineas.append(f"- Estados: {resumen_global['Estado']}")
-        lineas.append(f"- Atributos: {resumen_global['Atributo']}")
-        lineas.append(f"- Relaciones detectadas: {len(columnas_modelo)}")
-        lineas.append("")
-        lineas.append("---")
-
-        lineas.append("")
         lineas.append("## Potencial Analítico")
         lineas.append("")
 
@@ -180,8 +167,21 @@ def generar_documento(perfil, columnas_modelo):
         if resumen["Métrica"] >= 3:
             lineas.append("✓ Construcción de KPIs financieros")
 
-        lineas.append("")
-        lineas.append("---")
+    lineas.append("")
+    lineas.append("---")
+    
+    lineas.append("")
+    lineas.append("### Distribución Analítica")
+    lineas.append("")
+    lineas.append(f"- Métricas: {resumen_global['Métrica']}")
+    lineas.append(f"- Dimensiones: {resumen_global['Dimensión']}")
+    lineas.append(f"- Campos temporales: {resumen_global['Tiempo']}")
+    lineas.append(f"- Identificadores: {resumen_global['Identificador']}")
+    lineas.append(f"- Estados: {resumen_global['Estado']}")
+    lineas.append(f"- Atributos: {resumen_global['Atributo']}")
+    lineas.append(f"- Columnas relacionas: {len(columnas_modelo)}")
+    lineas.append("")
+    lineas.append("---")
 
     return lineas
 

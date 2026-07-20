@@ -53,15 +53,8 @@ def clasificar_columna(nombre_columna: str, dtype: str):
     # MÉTRICAS
     # ---------------------------------------
 
-    if any(palabra in nombre for palabra in [
-        "value",
-        "amount",
-        "fee",
-        "tax",
-        "commission",
-        "percent",
-        "limit",
-        "score"
+    if any(palabra in tokens for palabra in [
+    "value", "amount", "fee", "tax", "commission", "percent", "limit", "score"
     ]):
         return "Métrica", "Indicador / KPI"
 
