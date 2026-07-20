@@ -1,4 +1,4 @@
-from operaciones.basicas import (
+from extras.codigo.operaciones.basicas import (
     contar,
     sumar,
     promedio,
@@ -6,28 +6,28 @@ from operaciones.basicas import (
     maximo
 )
 
-from operaciones.agrupaciones import (
+from extras.codigo.operaciones.agrupaciones import (
     agrupar_contar,
     agrupar_sumar,
     agrupar_promedio,
     agrupar_maximo
 )
 
-from operaciones.filtros import (
+from extras.codigo.operaciones.filtros import (
     filtrar_igual,
     filtrar_diferente,
     filtrar_rango,
     filtrar_contiene
 )
 
-from operaciones.negocio import (
+from extras.codigo.operaciones.negocio import (
     total_transacciones,
     clientes_unicos,
     ticket_promedio,
     tasa_reversion
 )
 
-from operaciones.joins import (
+from extras.codigo.operaciones.joins import (
     join_inner,
     join_left,
     join_right,

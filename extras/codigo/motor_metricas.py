@@ -7,8 +7,8 @@ OPERACIONES_JOIN = {
     "join_outer"
 }
 
-from operaciones.registro import OPERACIONES
-from consultor_modelo import ConsultorModelo
+from extras.codigo.operaciones.registro import OPERACIONES
+from extras.codigo.consultor_modelo import ConsultorModelo
 from motor_relacionador import MotorRelacionador
 
 
