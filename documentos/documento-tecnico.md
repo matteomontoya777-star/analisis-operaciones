@@ -16,18 +16,20 @@ La solución está compuesta por dos etapas principales.
 
 ## Etapa 1. Preparación y análisis de datos (Python)
 
-Esta etapa automatiza el análisis de los archivos de entrada para identificar su estructura y descubrir las relaciones existentes entre las entidades.
+Esta etapa automatiza el análisis de los archivos de entrada para identificar su estructura, descubrir las relaciones existentes entre las entidades y construir un perfil analítico del modelo de datos.
 
 Artefactos generados:
 
 - reportes/01_perfil_entidades.json
 - reportes/02_relaciones.json
+- reportes/03_perfil_analitico.md
+- reportes/03_perfil_analitico.xlsx
 
 ---
 
 ## Etapa 2. Modelado y visualización (Power BI)
 
-Una vez identificadas las entidades y sus relaciones, la información es cargada en Power BI para construir un modelo de datos, desarrollar indicadores y crear el dashboard solicitado.
+Una vez identificadas las entidades, sus relaciones y su potencial analítico, la información es cargada en Power BI para construir un modelo de datos, desarrollar indicadores y crear el dashboard solicitado.
 
 ---
 
@@ -153,9 +155,108 @@ Este archivo contiene únicamente las relaciones válidas encontradas durante el
 
 ---
 
-# 5. Construcción del Modelo en Power BI
+# 5. Interpretación Analítica del Modelo de Datos
 
-Una vez identificadas las relaciones mediante Python, se inició la construcción del modelo analítico en Power BI.
+## Objetivo
+
+Una vez identificadas las entidades y sus relaciones, se desarrolló un proceso adicional de análisis cuyo propósito es transformar la información técnica del modelo en un perfil orientado al análisis de negocio.
+
+Esta etapa permite comprender rápidamente el potencial analítico de cada entidad antes de construir el modelo en Power BI, reduciendo el esfuerzo de interpretación manual y facilitando la definición de indicadores.
+
+---
+
+## Información utilizada
+
+El proceso utiliza como entrada la información generada durante las etapas anteriores.
+
+Archivos utilizados:
+
+```
+reportes/01_perfil_entidades.json
+reportes/02_relaciones.json
+```
+
+---
+
+## Análisis realizado
+
+Para cada entidad se realiza automáticamente el siguiente análisis:
+
+- Clasificación funcional de cada columna.
+- Identificación del tipo de dato.
+- Detección de columnas que participan en relaciones.
+- Asignación del uso analítico recomendado.
+- Generación de un diccionario analítico.
+- Cálculo del resumen analítico por entidad.
+- Evaluación del potencial analítico de cada entidad.
+
+Las columnas son clasificadas automáticamente en las siguientes categorías:
+
+- Métrica
+- Dimensión
+- Identificador
+- Tiempo
+- Estado
+- Atributo
+
+La clasificación se realiza mediante reglas determinísticas construidas a partir del nombre de la columna y su tipo de dato, permitiendo interpretar automáticamente el modelo sin intervención manual.
+
+---
+
+## Reportes generados
+
+Como resultado del análisis se generan dos reportes complementarios.
+
+### Reporte técnico
+
+```
+reportes/03_perfil_analitico.md
+```
+
+Incluye:
+
+- Resumen general del modelo.
+- Diccionario analítico por entidad.
+- Clasificación funcional de columnas.
+- Participación en relaciones.
+- Uso recomendado de cada atributo.
+- Resumen analítico por entidad.
+- Potencial analítico.
+
+---
+
+### Reporte en Excel
+
+```
+reportes/03_perfil_analitico.xlsx
+```
+
+Incluye:
+
+- Hoja de resumen del modelo.
+- Una hoja independiente para cada entidad.
+- Diccionario analítico organizado en formato tabular.
+
+Este formato facilita la revisión, exploración y validación del modelo durante el desarrollo de Power BI.
+
+---
+
+## Beneficios
+
+El perfil analítico aporta varias ventajas durante el desarrollo del proyecto:
+
+- Reduce significativamente el tiempo necesario para comprender el modelo de datos.
+- Centraliza la documentación técnica y analítica.
+- Facilita la identificación de métricas, dimensiones e identificadores.
+- Permite validar automáticamente las relaciones detectadas.
+- Sirve como apoyo para el diseño del modelo semántico.
+- Facilita la construcción posterior de medidas DAX e indicadores de negocio.
+
+---
+
+# 6. Construcción del Modelo en Power BI
+
+Una vez identificado el perfil analítico del modelo mediante Python, se inició la construcción del modelo de datos en Power BI.
 
 Las tres fuentes de datos fueron cargadas mediante Power Query:
 
@@ -175,7 +276,7 @@ Posteriormente las tablas fueron incorporadas al modelo de Power BI.
 
 ---
 
-# 6. Decisiones de Modelado
+# 7. Decisiones de Modelado
 
 Aunque el análisis automático identificó cuatro relaciones posibles entre las entidades, no todas fueron utilizadas como relaciones activas dentro del modelo de Power BI.
 
@@ -197,11 +298,11 @@ Por esta razón se seleccionaron únicamente las relaciones que representan la c
 | clientes_productos | company_doc_number | transacciones | client_doc_number |
 | clientes_productos | merchant_ref | transacciones | merchant_ref |
 
-Esta decisión mantiene un modelo en estrella sencillo, evita rutas ambiguas de filtrado y conserva el conocimiento obtenido durante el análisis automatizado realizado en Python.
+Esta decisión mantiene un modelo sencillo, evita rutas ambiguas de filtrado y conserva el conocimiento obtenido durante el análisis automatizado realizado en Python.
 
 ---
 
-# 7. Estado Actual del Proyecto
+# 8. Estado Actual del Proyecto
 
 Actualmente se han completado las siguientes actividades.
 
@@ -209,7 +310,9 @@ Actualmente se han completado las siguientes actividades.
 
 - ✅ Perfilado automático de entidades.
 - ✅ Descubrimiento automático de relaciones.
-- ✅ Generación de reportes técnicos.
+- ✅ Perfil analítico automático del modelo.
+- ✅ Generación de documentación técnica en Markdown.
+- ✅ Generación automática del diccionario analítico en Excel.
 
 ## Power BI
 
@@ -220,12 +323,12 @@ Actualmente se han completado las siguientes actividades.
 
 ---
 
-# 8. Próximos Pasos
+# 9. Próximos Pasos
 
 Las siguientes actividades corresponden a la fase final del proyecto.
 
-- Construcción de medidas DAX.
-- Desarrollo de indicadores de negocio.
-- Diseño del dashboard.
-- Elaboración del informe final.
+- Construcción del modelo semántico en Power BI.
+- Desarrollo de medidas DAX.
+- Diseño de indicadores de negocio.
+- Construcción del dashboard.
 - Validación funcional de la solución.
