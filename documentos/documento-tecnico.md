@@ -1,172 +1,231 @@
 # Documento Técnico
 
-## Objetivo del Proyecto
-Desarrollar un motor capaz de descubrir automáticamente la estructura lógica de un conjunto arbitrario de archivos de datos, construir un modelo semántico navegable e independiente de la cantidad de entidades y convertir dicho modelo en la base para consultas, procesos ETL, generación de indicadores y visualización de información sin conocimiento previo del dominio del negocio.
+# Análisis de Operaciones - Prueba Técnica
 
-## Sprint 1 - Preparación del proyecto
+## 1. Objetivo del Proyecto
 
-### Objetivo
-Analizar automáticamente cada archivo de entrada y construir un perfil técnico de las entidades sin depender del conocimiento del negocio.
+Desarrollar una solución que permita integrar información proveniente de múltiples fuentes de datos, identificar automáticamente las relaciones existentes entre ellas y construir un modelo de datos optimizado para su análisis en Power BI.
 
-Este proceso evita que los siguientes módulos tengan que inspeccionar nuevamente los archivos originales.
+La solución combina un proceso de análisis automatizado desarrollado en Python con la construcción de un modelo analítico en Power BI para generar indicadores y visualizaciones de negocio.
 
-### Entradas
-dato/entrada/
+---
 
-Actualmente soporta:
+# 2. Arquitectura de la Solución
+
+La solución está compuesta por dos etapas principales.
+
+## Etapa 1. Preparación y análisis de datos (Python)
+
+Esta etapa automatiza el análisis de los archivos de entrada para identificar su estructura y descubrir las relaciones existentes entre las entidades.
+
+Artefactos generados:
+
+- reportes/01_perfil_entidades.json
+- reportes/02_relaciones.json
+
+---
+
+## Etapa 2. Modelado y visualización (Power BI)
+
+Una vez identificadas las entidades y sus relaciones, la información es cargada en Power BI para construir un modelo de datos, desarrollar indicadores y crear el dashboard solicitado.
+
+---
+
+# 3. Perfilado Automático de Entidades
+
+## Objetivo
+
+Analizar automáticamente cada archivo de entrada para obtener un perfil técnico de sus entidades.
+
+Este proceso evita realizar inspecciones manuales sobre cada archivo y genera información estructurada que será utilizada durante el modelado de datos.
+
+---
+
+## Archivos de entrada
+
+Actualmente el proceso soporta:
+
 - CSV
 - TXT delimitado
 - JSON
-- XLS
-- XLSX
 
-### Actividades realizadas
+---
+
+## Actividades realizadas
 
 Para cada archivo se ejecutan automáticamente las siguientes tareas:
 
-- Carga del archivo.
-- Identificación del tipo de formato.
+- Identificación del formato.
+- Lectura del archivo.
 - Conteo de registros.
 - Conteo de columnas.
 - Identificación de tipos de datos.
 - Detección de valores nulos.
 - Detección de registros duplicados.
 - Estadísticas descriptivas.
-- Detección de posibles llaves primarias.
-- Registro de todas las columnas con su tipo de dato.
+- Identificación de posibles llaves primarias.
+- Registro completo del catálogo de columnas.
 
-### Detección de posibles llaves
+---
+
+## Identificación de llaves primarias
 
 Una columna es considerada candidata a llave primaria cuando cumple simultáneamente:
 
 - No contiene valores nulos.
 - Todos sus valores son únicos.
 
-Estas columnas representan posibles identificadores de la entidad y posteriormente serán utilizadas para descubrir relaciones con otras tablas.
+Estas columnas se utilizan posteriormente durante el proceso de descubrimiento automático de relaciones.
 
-### Salida
+---
 
-El perfilador genera el archivo:
+## Salida
 
+El proceso genera el archivo:
+
+```
 reportes/01_perfil_entidades.json
+```
 
-Este archivo contiene, para cada entidad:
+El archivo contiene:
 
-- Información general.
+- Información general de cada entidad.
 - Ruta del archivo original.
-- Posibles llaves.
+- Posibles llaves primarias.
 - Catálogo completo de columnas.
-- Tipos de datos.
+- Tipos de datos detectados.
 
-### Estado
+---
 
-✅ Completado
+# 4. Descubrimiento Automático de Relaciones
 
-## Sprint 2. Auditoría de Datos
+## Objetivo
 
-### Objetivo
+Descubrir automáticamente las relaciones existentes entre las entidades analizadas sin depender del nombre de las columnas.
 
-Descubrir automáticamente las relaciones existentes entre las entidades analizadas durante el Sprint 1.
+---
 
-El algoritmo identifica qué columnas representan el mismo dato de negocio aun cuando tengan nombres diferentes.
+## Estrategia utilizada
 
-### Estrategia utilizada
+El proceso utiliza el perfil generado durante la etapa anterior para identificar las posibles llaves primarias.
 
-El proceso comienza leyendo el archivo generado por el Sprint 1.
+Posteriormente compara dichas llaves contra todas las columnas compatibles de las demás entidades.
 
-Posteriormente carga los archivos originales y realiza comparaciones entre todas las entidades.
+De esta forma es posible descubrir relaciones aun cuando las columnas tengan nombres completamente diferentes.
 
-Si existen tres archivos, las comparaciones realizadas son:
+---
 
-- Archivo 1 ↔ Archivo 2
-- Archivo 1 ↔ Archivo 3
-- Archivo 2 ↔ Archivo 3
+## Algoritmo
 
-Cada pareja de entidades se analiza una única vez.
+Para cada pareja de entidades se realiza el siguiente procedimiento:
 
-### Algoritmo de descubrimiento
+1. Selección de las posibles llaves primarias.
+2. Comparación con todas las columnas compatibles.
+3. Normalización de valores.
+4. Comparación entre conjuntos de datos.
+5. Clasificación de la relación encontrada.
+6. Eliminación de relaciones duplicadas.
 
-Para cada pareja de entidades:
+---
 
-1. Se toman únicamente las posibles llaves de la tabla origen.
-2. Cada llave se compara contra todas las columnas de la tabla destino.
-3. Solo se comparan columnas con categorías de datos compatibles (texto, numérico, fecha o booleano).
-4. Los valores son normalizados para eliminar diferencias de formato.
-5. Se comparan los conjuntos de valores.
-6. Si existe intersección, se registra una relación.
-7. Las relaciones duplicadas son eliminadas.
+## Relaciones encontradas
 
-Este enfoque permite identificar llaves foráneas aunque no sean únicas dentro de la tabla hija.
+El análisis identificó cuatro relaciones entre las entidades.
 
-### Clasificación de relaciones
+| Tabla Padre | Columna | Tabla Hija | Columna |
+|-------------|---------|------------|---------|
+| clientes_productos | company_doc_number | tickets_usuarios | client_doc_number |
+| clientes_productos | company_id | transacciones | client_ref_id |
+| clientes_productos | company_doc_number | transacciones | client_doc_number |
+| clientes_productos | merchant_ref | transacciones | merchant_ref |
 
-El descubridor clasifica automáticamente el tipo de relación encontrada.
+---
 
-Los posibles resultados son:
+## Salida
 
-- Coincidencia exacta.
-- Origen subconjunto del destino.
-- Destino subconjunto del origen.
-- Coincidencia parcial.
+El proceso genera:
 
-Esta clasificación proporciona información útil para la construcción posterior del modelo de datos.
-
-### Salida
-
-El Sprint 2 genera automáticamente:
-
+```
 reportes/02_relaciones.json
+```
 
-Este archivo contiene exclusivamente las relaciones encontradas, evitando almacenar comparaciones sin resultado.
+Este archivo contiene únicamente las relaciones válidas encontradas durante el análisis.
 
-## Sprint 3. Constructor del Modelo Semántico
+---
 
-### Objetivo
-Construir un modelo semántico navegable a partir de las entidades y relaciones descubiertas automáticamente, convirtiéndolo en la única fuente de conocimiento sobre la estructura de los datos. El modelo deberá ser independiente del número de archivos analizados y reutilizable por cualquier módulo posterior (consultas, ETL, KPIs, dashboards, etc.).
+# 5. Construcción del Modelo en Power BI
 
-### Entradas
-- reportes/01_perfil_entidades.json
-- reportes/02_relaciones.josn
+Una vez identificadas las relaciones mediante Python, se inició la construcción del modelo analítico en Power BI.
 
-### Actividades
-- Construcción automática del grafo de entidades.
-- Identificación de entidades padre e hijo.
-- Asociación de llaves primarias y foráneas.
-- Construcción de rutas de navegación entre entidades.
-- Detección de componentes aislados.
-- Generación de un modelo independiente de los datos físicos.
+Las tres fuentes de datos fueron cargadas mediante Power Query:
 
-### Salida
-- reportes/03_modelo_datos.json
+- clientes_productos.csv
+- tickets_usuarios.json
+- transacciones.txt
 
-## 4. ETL
+Durante la importación se verificaron:
 
-Los procesos ETL utilizarán el modelo semántico para identificar automáticamente las relaciones necesarias entre entidades, evitando configuraciones manuales para cada nuevo conjunto de archivos.
+- Tipos de datos.
+- Encabezados.
+- Integridad de las columnas.
+- Conversión automática de fechas.
+- Conversión de valores numéricos.
 
-## 5. KPIs
+Posteriormente las tablas fueron incorporadas al modelo de Power BI.
 
-Los indicadores dejarán de depender de reglas codificadas para un conjunto específico de datos. Cualquier métrica podrá calcularse recorriendo el modelo semántico y consultando únicamente las entidades involucradas.
+---
 
-## 6. Dashboard
+# 6. Decisiones de Modelado
 
-Los dashboards consumirán el modelo generado automáticamente, permitiendo crear visualizaciones dinámicas sobre cualquier colección de archivos sin redefinir las relaciones entre tablas.
+Aunque el análisis automático identificó cuatro relaciones posibles entre las entidades, no todas fueron utilizadas como relaciones activas dentro del modelo de Power BI.
 
-## 7. Hallazgos
+Power BI permite múltiples relaciones entre tablas; sin embargo, mantener varias rutas activas entre las mismas entidades puede generar ambigüedad durante la propagación de filtros y afectar el comportamiento de las medidas DAX.
 
-Durante el desarrollo del proyecto se identificaron varios aspectos importantes:
+Por esta razón se seleccionaron únicamente las relaciones que representan la clave principal de negocio y permiten construir un modelo más simple y consistente.
 
-- La detección de llaves primarias no es suficiente para descubrir relaciones.
-- Las llaves foráneas normalmente contienen valores repetidos.
-- Comparar únicamente llaves candidatas entre sí produce falsos negativos.
-- Registrar el catálogo completo de columnas permite detectar relaciones reales.
-- La normalización de valores antes de compararlos reduce diferencias provocadas por formatos distintos.
+## Relaciones activas
 
-## 8. Conclusiones Técnicas
+| Tabla Padre | Columna | Tabla Hija | Columna |
+|-------------|---------|------------|---------|
+| clientes_productos | company_id | transacciones | client_ref_id |
+| clientes_productos | company_doc_number | tickets_usuarios | client_doc_number |
 
-La solución desarrollada implementa una arquitectura incremental donde cada sprint añade una nueva capacidad al sistema.
+## Relaciones detectadas pero no utilizadas como activas
 
-El Sprint 1 identifica y documenta la estructura de cada entidad.
+| Tabla Padre | Columna | Tabla Hija | Columna |
+|-------------|---------|------------|---------|
+| clientes_productos | company_doc_number | transacciones | client_doc_number |
+| clientes_productos | merchant_ref | transacciones | merchant_ref |
 
-El Sprint 2 descubre automáticamente las relaciones existentes entre las entidades utilizando análisis basado en datos y no en nombres de columnas.
+Esta decisión mantiene un modelo en estrella sencillo, evita rutas ambiguas de filtrado y conserva el conocimiento obtenido durante el análisis automatizado realizado en Python.
 
-Con ambos artefactos es posible construir en el Sprint 3 un modelo lógico de datos de forma completamente automática, estableciendo la base para procesos ETL, generación de indicadores y construcción de dashboards.
+---
+
+# 7. Estado Actual del Proyecto
+
+Actualmente se han completado las siguientes actividades.
+
+## Python
+
+- ✅ Perfilado automático de entidades.
+- ✅ Descubrimiento automático de relaciones.
+- ✅ Generación de reportes técnicos.
+
+## Power BI
+
+- ✅ Importación de las tres fuentes de datos.
+- ✅ Limpieza y validación mediante Power Query.
+- ✅ Construcción inicial del modelo.
+- ✅ Configuración de relaciones principales.
+
+---
+
+# 8. Próximos Pasos
+
+Las siguientes actividades corresponden a la fase final del proyecto.
+
+- Construcción de medidas DAX.
+- Desarrollo de indicadores de negocio.
+- Diseño del dashboard.
+- Elaboración del informe final.
+- Validación funcional de la solución.
