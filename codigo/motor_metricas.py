@@ -63,13 +63,51 @@ def main():
     motor.cargar_modelo()
 
     # pruebas
+    print("\n--- FILTRAR IGUAL ---")
     print(
         motor.ejecutar(
-            operacion="agrupar_promedio",
+            operacion="filtrar_igual",
             entidades="transacciones",
             parametros={
-                "grupo": "transaction_type",
-                "columna": "transaction_value"
+                "columna": "transaction_type",
+                "valor": "Abono"
+            }
+        )
+    )
+
+    print("\n--- FILTRAR DIFERENTE ---")
+    print(
+        motor.ejecutar(
+            operacion="filtrar_diferente",
+            entidades="transacciones",
+            parametros={
+                "columna": "transaction_type",
+                "valor": "Cargo"
+            }
+        )
+    )
+
+    print("\n--- FILTRAR RANGO ---")
+    print(
+        motor.ejecutar(
+            operacion="filtrar_rango",
+            entidades="transacciones",
+            parametros={
+                "columna": "transaction_value",
+                "minimo": 100000,
+                "maximo": 500000
+            }
+        )
+    )
+
+    print("\n--- FILTRAR CONTIENE ---")
+    print(
+        motor.ejecutar(
+            operacion="filtrar_contiene",
+            entidades="transacciones",
+            parametros={
+                "columna": "service_description",
+                "texto": "Pago"
             }
         )
     )

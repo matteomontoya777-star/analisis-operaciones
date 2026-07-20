@@ -13,15 +13,31 @@ from operaciones.agrupaciones import (
     agrupar_maximo
 )
 
+from operaciones.filtros import (
+    filtrar_igual,
+    filtrar_diferente,
+    filtrar_rango,
+    filtrar_contiene
+)
+
 OPERACIONES = {
+
+    # Básicas
     "contar": contar,
     "sumar": sumar,
     "promedio": promedio,
     "minimo": minimo,
     "maximo": maximo,
 
+    # Agrupaciones
     "agrupar_contar": agrupar_contar,
     "agrupar_sumar": agrupar_sumar,
     "agrupar_promedio": agrupar_promedio,
     "agrupar_maximo": agrupar_maximo,
+
+    # Filtros
+    "filtrar_igual": filtrar_igual,
+    "filtrar_diferente": filtrar_diferente,
+    "filtrar_rango": filtrar_rango,
+    "filtrar_contiene": filtrar_contiene,
 }
