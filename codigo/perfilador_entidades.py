@@ -207,7 +207,7 @@ def obtener_todas_columnas(df: pd.DataFrame) -> list:
 
 def guardar_perfil(perfiles: dict):
 
-    carpeta = Path("reportes")
+    carpeta = Path(__file__).resolve().parent.parent / "reportes"
 
     carpeta.mkdir(exist_ok=True)
 
@@ -242,7 +242,9 @@ def guardar_perfil(perfiles: dict):
 
 if __name__ == "__main__":
 
-    carpeta = Path("datos/entrada")
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+    carpeta = BASE_DIR / "datos" / "entrada"
 
     perfiles = {}
 

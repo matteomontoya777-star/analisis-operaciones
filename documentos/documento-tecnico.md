@@ -1,16 +1,7 @@
 # Documento Técnico
 
-# Objetivo del Proyecto
-
-Desarrollar una solución capaz de descubrir automáticamente la estructura lógica de un conjunto de archivos de datos sin conocimiento previo del modelo.
-
-El objetivo final es construir un modelo de datos que permita identificar:
-
-- Entidades.
-- Posibles llaves primarias.
-- Relaciones entre entidades.
-- Llaves foráneas.
-- Base para procesos ETL, indicadores y visualización de datos.
+## Objetivo del Proyecto
+Desarrollar un motor capaz de descubrir automáticamente la estructura lógica de un conjunto arbitrario de archivos de datos, construir un modelo semántico navegable e independiente de la cantidad de entidades y convertir dicho modelo en la base para consultas, procesos ETL, generación de indicadores y visualización de información sin conocimiento previo del dominio del negocio.
 
 ## Sprint 1 - Preparación del proyecto
 
@@ -71,7 +62,7 @@ Este archivo contiene, para cada entidad:
 
 ✅ Completado
 
-## 2. Auditoría de Datos
+## Sprint 2. Auditoría de Datos
 
 ### Objetivo
 
@@ -128,52 +119,37 @@ reportes/02_relaciones.json
 
 Este archivo contiene exclusivamente las relaciones encontradas, evitando almacenar comparaciones sin resultado.
 
-## 3. Constructor del Modelo de Datos
+## Sprint 3. Constructor del Modelo Semántico
 
 ### Objetivo
+Construir un modelo semántico navegable a partir de las entidades y relaciones descubiertas automáticamente, convirtiéndolo en la única fuente de conocimiento sobre la estructura de los datos. El modelo deberá ser independiente del número de archivos analizados y reutilizable por cualquier módulo posterior (consultas, ETL, KPIs, dashboards, etc.).
 
-Construir automáticamente un modelo lógico de datos utilizando únicamente la información generada por los dos sprints anteriores.
+### Entradas
+- reportes/01_perfil_entidades.json
+- reportes/02_relaciones.josn
 
-Las entradas serán:
+### Actividades
+- Construcción automática del grafo de entidades.
+- Identificación de entidades padre e hijo.
+- Asociación de llaves primarias y foráneas.
+- Construcción de rutas de navegación entre entidades.
+- Detección de componentes aislados.
+- Generación de un modelo independiente de los datos físicos.
 
-- 01_perfil_entidades.json
-- 02_relaciones.json
-
-No será necesario volver a analizar los archivos originales.
-
-### Resultado esperado
-
-El constructor deberá generar automáticamente:
-
-- Entidades.
-- Llaves primarias.
-- Llaves foráneas.
-- Relaciones entre entidades.
-- Cardinalidades.
-- Modelo lógico de datos.
-
-El resultado será almacenado en:
-
-reportes/03_modelo_datos.json
+### Salida
+- reportes/03_modelo_datos.json
 
 ## 4. ETL
 
-Una vez construido el modelo de datos será posible diseñar procesos ETL utilizando las relaciones descubiertas automáticamente.
-
-Las transformaciones podrán apoyarse en:
-
-- Llaves primarias.
-- Llaves foráneas.
-- Dependencias entre entidades.
-- Integridad referencial.
+Los procesos ETL utilizarán el modelo semántico para identificar automáticamente las relaciones necesarias entre entidades, evitando configuraciones manuales para cada nuevo conjunto de archivos.
 
 ## 5. KPIs
 
-Con el modelo consolidado será posible construir indicadores de negocio utilizando información integrada entre múltiples entidades.
+Los indicadores dejarán de depender de reglas codificadas para un conjunto específico de datos. Cualquier métrica podrá calcularse recorriendo el modelo semántico y consultando únicamente las entidades involucradas.
 
 ## 6. Dashboard
 
-El modelo generado permitirá alimentar dashboards sin necesidad de definir manualmente las relaciones entre tablas.
+Los dashboards consumirán el modelo generado automáticamente, permitiendo crear visualizaciones dinámicas sobre cualquier colección de archivos sin redefinir las relaciones entre tablas.
 
 ## 7. Hallazgos
 

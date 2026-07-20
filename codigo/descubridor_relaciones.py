@@ -3,6 +3,9 @@ from pathlib import Path
 
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+REPORTES_DIR = BASE_DIR / "reportes"
+
 
 # ============================================================
 # CARGA DE ARCHIVOS
@@ -38,7 +41,7 @@ def analizar_entidad(ruta_archivo: str, separador: str = ",") -> pd.DataFrame:
 
 def leer_perfil():
 
-    ruta = Path("reportes/01_perfil_entidades.json")
+    ruta = REPORTES_DIR / "01_perfil_entidades.json"
 
     with open(
         ruta,
@@ -338,11 +341,9 @@ def deduplicar_resultados(resultados: list) -> list:
 
 def guardar_relaciones(relaciones: list):
 
-    carpeta = Path("reportes")
+    REPORTES_DIR.mkdir(exist_ok=True)
 
-    carpeta.mkdir(exist_ok=True)
-
-    ruta = carpeta / "02_relaciones.json"
+    ruta = REPORTES_DIR / "02_relaciones.json"
 
     salida = {
 
