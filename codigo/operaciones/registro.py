@@ -20,6 +20,13 @@ from operaciones.filtros import (
     filtrar_contiene
 )
 
+from operaciones.negocio import (
+    total_transacciones,
+    clientes_unicos,
+    ticket_promedio,
+    tasa_reversion
+)
+
 OPERACIONES = {
 
     # Básicas
@@ -40,4 +47,10 @@ OPERACIONES = {
     "filtrar_diferente": filtrar_diferente,
     "filtrar_rango": filtrar_rango,
     "filtrar_contiene": filtrar_contiene,
+
+    # Negocio
+    "total_transacciones": total_transacciones,
+    "clientes_unicos": clientes_unicos,
+    "ticket_promedio": ticket_promedio,
+    "tasa_reversion": tasa_reversion,
 }

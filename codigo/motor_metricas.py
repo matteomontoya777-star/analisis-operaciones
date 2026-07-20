@@ -1,3 +1,5 @@
+import pandas as pd
+
 from operaciones.registro import OPERACIONES
 from consultor_modelo import ConsultorModelo
 from motor_relacionador import MotorRelacionador
@@ -13,18 +15,6 @@ class MotorMetricas:
         self.consultor.cargar_modelo()
 
     def ejecutar(self, operacion, entidades, parametros=None):
-        """
-        Ejecuta una operación (contar, sumar, promedio, minimo, maximo)
-        sobre una o varias entidades relacionadas.
-
-        'entidades' puede ser:
-        - un string con el nombre de una sola entidad: "transacciones"
-        - una lista de entidades a unir: ["clientes_productos", "transacciones"]
-
-        Cuando se pasa más de una entidad, se unen automáticamente
-        usando las relaciones descubiertas en 02_relaciones.json
-        (ver MotorRelacionador._relacionar).
-        """
 
         if isinstance(entidades, str):
             entidades = [entidades]
@@ -37,11 +27,23 @@ class MotorMetricas:
             parametros
         )
 
+        if isinstance(resultado, pd.DataFrame):
+
+            respuesta = {
+                "filas": len(resultado),
+                "columnas": len(resultado.columns),
+                "preview": resultado.head(10)
+            }
+
+        else:
+
+            respuesta = resultado
+
         return {
             "operacion": operacion,
             "entidades": entidades,
             "parametros": parametros,
-            "resultado": resultado
+            "resultado": respuesta
         }
 
     def _ejecutar_operacion(self, operacion, df, parametros=None):
@@ -63,52 +65,39 @@ def main():
     motor.cargar_modelo()
 
     # pruebas
-    print("\n--- FILTRAR IGUAL ---")
+    print("\n--- TOTAL TRANSACCIONES ---")
+
     print(
         motor.ejecutar(
-            operacion="filtrar_igual",
-            entidades="transacciones",
-            parametros={
-                "columna": "transaction_type",
-                "valor": "Abono"
-            }
+            operacion="total_transacciones",
+            entidades="transacciones"
         )
     )
 
-    print("\n--- FILTRAR DIFERENTE ---")
+    print("\n--- CLIENTES ÚNICOS ---")
+
     print(
         motor.ejecutar(
-            operacion="filtrar_diferente",
-            entidades="transacciones",
-            parametros={
-                "columna": "transaction_type",
-                "valor": "Cargo"
-            }
+            operacion="clientes_unicos",
+            entidades="transacciones"
         )
     )
 
-    print("\n--- FILTRAR RANGO ---")
+    print("\n--- TICKET PROMEDIO ---")
+
     print(
         motor.ejecutar(
-            operacion="filtrar_rango",
-            entidades="transacciones",
-            parametros={
-                "columna": "transaction_value",
-                "minimo": 100000,
-                "maximo": 500000
-            }
+            operacion="ticket_promedio",
+            entidades="transacciones"
         )
     )
 
-    print("\n--- FILTRAR CONTIENE ---")
+    print("\n--- TASA REVERSIÓN ---")
+
     print(
         motor.ejecutar(
-            operacion="filtrar_contiene",
-            entidades="transacciones",
-            parametros={
-                "columna": "service_description",
-                "texto": "Pago"
-            }
+            operacion="tasa_reversion",
+            entidades="transacciones"
         )
     )
 
