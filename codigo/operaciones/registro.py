@@ -27,6 +27,13 @@ from operaciones.negocio import (
     tasa_reversion
 )
 
+from operaciones.joins import (
+    join_inner,
+    join_left,
+    join_right,
+    join_outer
+)
+
 OPERACIONES = {
 
     # Básicas
@@ -53,4 +60,10 @@ OPERACIONES = {
     "clientes_unicos": clientes_unicos,
     "ticket_promedio": ticket_promedio,
     "tasa_reversion": tasa_reversion,
+
+    # Joins
+    "join_inner": join_inner,
+    "join_left": join_left,
+    "join_right": join_right,
+    "join_outer": join_outer,
 }

@@ -1,5 +1,12 @@
 import pandas as pd
 
+OPERACIONES_JOIN = {
+    "join_inner",
+    "join_left",
+    "join_right",
+    "join_outer"
+}
+
 from operaciones.registro import OPERACIONES
 from consultor_modelo import ConsultorModelo
 from motor_relacionador import MotorRelacionador
@@ -19,13 +26,32 @@ class MotorMetricas:
         if isinstance(entidades, str):
             entidades = [entidades]
 
-        df = self.relacionador.construir_dataframe(entidades)
+        if operacion in OPERACIONES_JOIN:
 
-        resultado = self._ejecutar_operacion(
-            operacion,
-            df,
-            parametros
-        )
+            if len(entidades) != 2:
+                raise ValueError(
+                    "Las operaciones JOIN requieren exactamente dos entidades."
+                )
+
+            df_izquierda = self.relacionador.obtener_entidad(entidades[0])
+            df_derecha = self.relacionador.obtener_entidad(entidades[1])
+
+            resultado = self._ejecutar_join(
+                operacion,
+                df_izquierda,
+                df_derecha,
+                parametros
+            )
+
+        else:
+
+            df = self.relacionador.construir_dataframe(entidades)
+
+            resultado = self._ejecutar_operacion(
+                operacion,
+                df,
+                parametros
+            )
 
         if isinstance(resultado, pd.DataFrame):
 
@@ -57,6 +83,30 @@ class MotorMetricas:
             parametros = {}
 
         return funcion(df, **parametros)
+    
+    def _ejecutar_join(
+        self,
+        operacion,
+        df_izquierda,
+        df_derecha,
+        parametros=None
+    ):
+
+        funcion = OPERACIONES.get(operacion)
+
+        if funcion is None:
+            raise ValueError(
+                f"Operación no soportada: {operacion}"
+            )
+
+        if parametros is None:
+            parametros = {}
+
+        return funcion(
+            df_izquierda,
+            df_derecha,
+            **parametros
+        )
 
 def main():
 
@@ -65,41 +115,19 @@ def main():
     motor.cargar_modelo()
 
     # pruebas
-    print("\n--- TOTAL TRANSACCIONES ---")
-
-    print(
-        motor.ejecutar(
-            operacion="total_transacciones",
-            entidades="transacciones"
-        )
+    resultado = motor.ejecutar(
+        operacion="join_inner",
+        entidades=[
+            "clientes_productos",
+            "transacciones"
+        ],
+        parametros={
+            "izquierda": "merchant_ref",
+            "derecha": "merchant_ref"
+        }
     )
 
-    print("\n--- CLIENTES ÚNICOS ---")
-
-    print(
-        motor.ejecutar(
-            operacion="clientes_unicos",
-            entidades="transacciones"
-        )
-    )
-
-    print("\n--- TICKET PROMEDIO ---")
-
-    print(
-        motor.ejecutar(
-            operacion="ticket_promedio",
-            entidades="transacciones"
-        )
-    )
-
-    print("\n--- TASA REVERSIÓN ---")
-
-    print(
-        motor.ejecutar(
-            operacion="tasa_reversion",
-            entidades="transacciones"
-        )
-    )
+    print(resultado)
 
 if __name__ == "__main__":
     main()

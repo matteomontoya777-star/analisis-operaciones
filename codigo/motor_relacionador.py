@@ -52,6 +52,38 @@ class MotorRelacionador:
             dataframes[nombre] = df
 
         return self._relacionar(dataframes)
+    
+    def obtener_entidad(self, nombre):
+        """
+        Retorna el DataFrame de una única entidad utilizando el mismo
+        mecanismo de carga y caché del relacionador.
+        """
+
+        if nombre in self._cache:
+            return self._cache[nombre]
+
+        entidad = self.consultor.obtener_entidad(nombre)
+
+        if entidad is None:
+            raise ValueError(f"Entidad no encontrada en el modelo: '{nombre}'")
+
+        ruta = entidad["ruta"]
+
+        if ruta.endswith(".csv"):
+            df = pd.read_csv(ruta)
+
+        elif ruta.endswith(".txt"):
+            df = pd.read_csv(ruta, sep="|")
+
+        elif ruta.endswith(".json"):
+            df = pd.read_json(ruta)
+
+        else:
+            raise ValueError(f"Formato no soportado: {ruta}")
+
+        self._cache[nombre] = df
+
+        return df
 
     # ============================================================
     # RELACIÓN / JOIN AUTOMÁTICO
