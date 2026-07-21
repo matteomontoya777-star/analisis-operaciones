@@ -2,6 +2,10 @@
 
 Análisis del proceso transaccional de una entidad financiera: perfilado automático de fuentes de datos, descubrimiento de relaciones entre tablas, y tablero de indicadores en Power BI.
 
+## Dashboard
+
+![Dashboard Power BI](tablero/imagenes/dashboard.png)
+
 ## 📄 Dónde está cada entregable
 
 - **Documento de conclusiones**: [`documentos/informe-final.docx`](documentos/informe-final.docx)
